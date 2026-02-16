@@ -10,8 +10,8 @@
   "scripts": {
     "clean": "rm -rf .tmp reports postcss/dist.css",
     "plugin:use:npm": "npm install --no-save stylelint-plugin-rhythmguard@latest",
-    "plugin:use:local": "npm install --no-save ../stylelint-plugin-rhythmguard",
-    "plugin:use:local:worktree": "npm install --no-save ./stylelint-plugin-rhythmguard",
+    "plugin:use:local": "node scripts/install-local-plugin.mjs ../stylelint-plugin-rhythmguard",
+    "plugin:use:local:worktree": "node scripts/install-local-plugin.mjs ./stylelint-plugin-rhythmguard",
     "build:postcss": "postcss postcss/src.css -o postcss/dist.css",
     "lint": "npm run lint:strict",
     "lint:recommended": "stylelint \"styles/**/*.{css,scss}\" --config stylelint.config.recommended.cjs --custom-syntax postcss-scss",

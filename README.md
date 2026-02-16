@@ -34,8 +34,8 @@ npm run ci
 ## Plugin install modes
 
 - `npm run plugin:use:npm`: installs latest published `stylelint-plugin-rhythmguard` for the current run
-- `npm run plugin:use:local`: installs from sibling path `../stylelint-plugin-rhythmguard` for the current run
-- `npm run plugin:use:local:worktree`: installs from `./stylelint-plugin-rhythmguard` (used by CI local-source jobs)
+- `npm run plugin:use:local`: packs sibling path `../stylelint-plugin-rhythmguard` and installs tarball (avoids local `node_modules` contamination)
+- `npm run plugin:use:local:worktree`: packs `./stylelint-plugin-rhythmguard` and installs tarball (used by CI local-source jobs)
 
 ## Configs included
 
@@ -83,8 +83,8 @@ PostCSS pipeline fixture:
 {
   "clean": "rm -rf .tmp reports postcss/dist.css",
   "plugin:use:npm": "npm install --no-save stylelint-plugin-rhythmguard@latest",
-  "plugin:use:local": "npm install --no-save ../stylelint-plugin-rhythmguard",
-  "plugin:use:local:worktree": "npm install --no-save ./stylelint-plugin-rhythmguard",
+  "plugin:use:local": "node scripts/install-local-plugin.mjs ../stylelint-plugin-rhythmguard",
+  "plugin:use:local:worktree": "node scripts/install-local-plugin.mjs ./stylelint-plugin-rhythmguard",
   "build:postcss": "postcss postcss/src.css -o postcss/dist.css",
   "lint": "npm run lint:strict",
   "lint:recommended": "stylelint \"styles/**/*.{css,scss}\" --config stylelint.config.recommended.cjs --custom-syntax postcss-scss",
@@ -186,6 +186,7 @@ rhythmguard-e2e-fixtures/
   scripts/
     lib/
       stylelint-runner.mjs
+    install-local-plugin.mjs
     lint-report.mjs
     run-e2e-assertions.mjs
     verify-fix-snapshots.mjs

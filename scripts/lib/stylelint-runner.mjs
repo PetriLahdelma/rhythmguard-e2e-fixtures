@@ -19,6 +19,53 @@ function ensureStylelintInstalled() {
   );
 }
 
+function runStylelintApiFallback({ config, cwd, files, fix }) {
+  const inlineScript = `
+import stylelint from 'stylelint';
+
+const run = await stylelint.lint({
+  files: ${JSON.stringify(files)},
+  configFile: ${JSON.stringify(config)},
+  customSyntax: 'postcss-scss',
+  fix: ${fix ? 'true' : 'false'}
+});
+
+const payload = {
+  errored: Boolean(run.errored),
+  results: Array.isArray(run.results) ? run.results : []
+};
+
+console.log(JSON.stringify(payload));
+`;
+
+  const fallback = spawnSync(
+    process.execPath,
+    ['--input-type=module', '-e', inlineScript],
+    {
+      cwd,
+      encoding: 'utf8',
+      env: process.env,
+    },
+  );
+
+  if (fallback.error) {
+    throw fallback.error;
+  }
+
+  if (fallback.status !== 0) {
+    throw new Error(
+      `stylelint API fallback failed with exit code ${fallback.status}\\nSTDERR:\\n${fallback.stderr}\\nSTDOUT:\\n${fallback.stdout}`,
+    );
+  }
+
+  const parsed = JSON.parse(fallback.stdout || '{}');
+
+  return {
+    code: parsed.errored ? 2 : 0,
+    json: parsed.results || [],
+  };
+}
+
 export function runStylelint({
   config,
   files,
@@ -61,7 +108,23 @@ export function runStylelint({
   let json = null;
   if (formatter === 'json') {
     const payload = stdout.trim().length > 0 ? stdout.trim() : stderr.trim();
-    json = payload.length > 0 ? JSON.parse(payload) : [];
+    if (payload.length > 0) {
+      try {
+        json = JSON.parse(payload);
+      } catch {
+        // stylelint@16.0.0 can throw before JSON output for errored files.
+        // Fall back to Node API to keep matrix compatibility at the floor version.
+        const fallback = runStylelintApiFallback({ config, cwd, files, fix });
+        return {
+          code: fallback.code,
+          json: fallback.json,
+          stderr,
+          stdout,
+        };
+      }
+    } else {
+      json = [];
+    }
   }
 
   return {
