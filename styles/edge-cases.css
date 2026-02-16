@@ -1,0 +1,15 @@
+.shorthand {
+  margin: 12px 13px;
+  padding: 13px 12px 13px 12px;
+}
+
+.mixed-units {
+  margin: 0.75rem;
+  gap: 0.8125rem;
+}
+
+.negative-and-percent {
+  margin-top: -13px;
+  gap: 5%;
+  transform: translateY(-18px);
+}

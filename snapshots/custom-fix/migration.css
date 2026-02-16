@@ -1,0 +1,5 @@
+.migrate {
+  gap: var(--space-3);
+  margin: var(--space-3);
+  padding: var(--space-3);
+}

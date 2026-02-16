@@ -1,0 +1,18 @@
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+}
+
+.card {
+  margin: 12px;
+  padding: var(--space-4);
+  gap: theme(spacing.md);
+  transform: translateY(16px) translateX(-8px);
+}
+
+.stack {
+  margin-inline: 1rem;
+  row-gap: token(spacing.lg);
+}

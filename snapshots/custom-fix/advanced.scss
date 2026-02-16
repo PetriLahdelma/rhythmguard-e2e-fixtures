@@ -1,0 +1,10 @@
+$space-md: 12px;
+
+.panel {
+  margin: $space-md;
+  padding: var(--space-3);
+
+  .inner {
+    transform: translateY(var(--space-4));
+  }
+}

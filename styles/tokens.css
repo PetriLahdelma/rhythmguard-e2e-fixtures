@@ -1,0 +1,12 @@
+:root {
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --layout-gutter: 18px;
+}
+
+.token-usage {
+  margin: var(--space-3);
+  padding: var(--space-4);
+  gap: token(spacing.lg);
+}

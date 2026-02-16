@@ -1,0 +1,5 @@
+.tokenized {
+  margin: var(--space-3);
+  padding: theme(spacing.4);
+  gap: token(spacing.2);
+}

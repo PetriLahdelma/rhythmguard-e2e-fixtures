@@ -1,0 +1,11 @@
+.layout {
+  margin: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-3);
+  gap: var(--space-4);
+  transform: translateY(var(--space-4)) rotate(2deg);
+  translate: 0 var(--space-3);
+}
+
+.negatives {
+  margin-top: var(--space-3);
+}

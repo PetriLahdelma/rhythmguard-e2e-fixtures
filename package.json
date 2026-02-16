@@ -1,0 +1,34 @@
+{
+  "name": "rhythmguard-e2e-fixtures",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Real-world E2E fixtures for validating stylelint-plugin-rhythmguard",
+  "type": "module",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "clean": "rm -rf .tmp reports postcss/dist.css",
+    "plugin:use:npm": "npm install --no-save stylelint-plugin-rhythmguard@latest",
+    "plugin:use:local": "npm install --no-save ../stylelint-plugin-rhythmguard",
+    "plugin:use:local:worktree": "npm install --no-save ./stylelint-plugin-rhythmguard",
+    "build:postcss": "postcss postcss/src.css -o postcss/dist.css",
+    "lint": "npm run lint:strict",
+    "lint:recommended": "stylelint \"styles/**/*.{css,scss}\" --config stylelint.config.recommended.cjs --custom-syntax postcss-scss",
+    "lint:strict": "stylelint \"styles/**/*.{css,scss}\" --config stylelint.config.strict.cjs --custom-syntax postcss-scss",
+    "lint:custom": "stylelint \"styles/**/*.{css,scss}\" --config stylelint.config.custom.cjs --custom-syntax postcss-scss",
+    "lint:fix": "stylelint \"styles/**/*.{css,scss}\" --config stylelint.config.custom.cjs --custom-syntax postcss-scss --fix",
+    "lint:report": "node scripts/lint-report.mjs",
+    "e2e": "node scripts/run-e2e-assertions.mjs",
+    "e2e:fix": "node scripts/verify-fix-snapshots.mjs",
+    "e2e:fix:update": "node scripts/verify-fix-snapshots.mjs --update",
+    "ci": "npm run clean && npm run build:postcss && npm run e2e && npm run e2e:fix && npm run lint:report"
+  },
+  "devDependencies": {
+    "postcss": "^8.5.2",
+    "postcss-cli": "^11.0.1",
+    "postcss-nested": "^7.0.2",
+    "postcss-scss": "^4.0.9",
+    "stylelint": "^16.15.0"
+  }
+}

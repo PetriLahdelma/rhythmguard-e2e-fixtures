@@ -1,0 +1,53 @@
+name: rhythmguard-e2e
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: node-${{ matrix.node-version }} stylelint-${{ matrix.stylelint-version }} plugin-${{ matrix.plugin-source }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [18.18.2, 20.x, 22.x]
+        stylelint-version: [16.0.0, 16]
+        plugin-source: [npm, local]
+
+    steps:
+      - name: Checkout fixtures repository
+        uses: actions/checkout@v4
+
+      - name: Checkout plugin repository for local path install
+        if: matrix.plugin-source == 'local'
+        uses: actions/checkout@v4
+        with:
+          repository: petrilahdelma/stylelint-plugin-rhythmguard
+          path: stylelint-plugin-rhythmguard
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install fixture dependencies
+        run: npm ci
+
+      - name: Pin Stylelint version from matrix
+        run: npm install --save-dev stylelint@${{ matrix.stylelint-version }}
+
+      - name: Install plugin from npm
+        if: matrix.plugin-source == 'npm'
+        run: npm run plugin:use:npm
+
+      - name: Install plugin from local checkout
+        if: matrix.plugin-source == 'local'
+        run: npm run plugin:use:local:worktree
+
+      - name: Run full E2E battery
+        run: npm run ci

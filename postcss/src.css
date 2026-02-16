@@ -1,0 +1,8 @@
+.dashboard {
+  margin: 12px;
+
+  .tile {
+    padding: 13px;
+    transform: translateY(18px);
+  }
+}

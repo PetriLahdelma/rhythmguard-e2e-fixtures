@@ -1,0 +1,11 @@
+.math-pass {
+  margin: calc(8px + 4px);
+}
+
+.math-fail {
+  margin: calc(10px + 3px);
+}
+
+.clamp-mixed {
+  padding: clamp(8px, 2vw, 16px);
+}

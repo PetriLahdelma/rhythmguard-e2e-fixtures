@@ -1,0 +1,11 @@
+.motion-offscale {
+  transform: translateY(var(--space-4));
+}
+
+.motion-offscale-3d {
+  transform: translate3d(0, var(--space-4), 0) rotate(2deg);
+}
+
+.motion-negative {
+  transform: translateY(var(--space-4));
+}

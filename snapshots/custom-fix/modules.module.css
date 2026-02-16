@@ -1,0 +1,10 @@
+.container {
+  composes: root from './base.module.css';
+  margin: var(--space-3);
+  gap: var(--space-3);
+}
+
+.item {
+  padding-block: var(--space-2) var(--space-4);
+  transform: translate3d(0, var(--space-4), 0) scale(1);
+}
