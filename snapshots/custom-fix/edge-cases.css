@@ -9,7 +9,7 @@
 }
 
 .negative-and-percent {
-  margin-top: var(--space-3);
+  margin-top: -var(--space-3);
   gap: 5%;
-  transform: translateY(var(--space-4));
+  transform: translateY(-var(--space-4));
 }
